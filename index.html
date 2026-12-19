@@ -15,10 +15,10 @@
   <title>تعلّم مع عمر وعائلته | مساحة تعليمية آمنة وممتعة</title>
 
   <!-- معاينة الرابط على واتساب وفيسبوك -->
-  <meta name="description" content="مساحة تعليمية آمنة وممتعة للأطفال والأهل تجمع بين القصص التربوية، مختبرات العلوم، وألعاب الحروف والحساب بدون تحميل." />
+  <meta name="description" content="مساحة تعليمية آمنة وممتعة للأطفال والأهل تجمع بين القصص التربوية، مختبرات العلوم والكيمياء، وألعاب الحروف والحساب بدون تحميل." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="تعلّم مع عمر وعائلته | مساحة تعليمية آمنة وممتعة" />
-  <meta property="og:description" content="قصص تربوية، ألعاب حروف وحساب، ومختبرات علمية تفاعلية للأطفال. رابط مباشر بدون تحميل." />
+  <meta property="og:description" content="قصص تربوية، ألعاب حروف وحساب، ومختبرات علمية وكيميائية تفاعلية. رابط مباشر بدون تحميل." />
   <meta property="og:image" content="https://maaenwael-droid.github.io/omar-family/og.jpg" />
   <meta property="og:url" content="https://maaenwael-droid.github.io/omar-family/" />
 
@@ -38,6 +38,22 @@
       color: #1E293B;
       scroll-behavior: smooth;
     }
+    .channel-watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(75vw, 520px);
+      height: auto;
+      opacity: 0.05;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 2rem;
+    }
+    body > *:not(.channel-watermark) {
+      position: relative;
+      z-index: 1;
+    }
     .watercolor-card {
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
@@ -52,6 +68,9 @@
 </head>
 <body class="min-h-screen antialiased">
 
+  <!-- العلامة المائية بشعار القناة -->
+  <img src="Gemini_Generated_Image_4306573ef48798ff.jpeg" alt="شعار تعلّم مع عمر وعائلته" class="channel-watermark" />
+
   <!-- Header -->
   <header class="sticky top-0 z-40 bg-[#FFFDF7]/90 backdrop-blur-md border-b border-amber-100">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -62,7 +81,7 @@
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-600">
         <a href="#hero" class="hover:text-sky-600 transition-colors">الرئيسية</a>
-        <a href="#app-sections" class="hover:text-sky-600 transition-colors">أقسام التطبيق</a>
+        <a href="#app-sections" class="hover:text-sky-600 transition-colors">تطبيقاتنا وأقسامها</a>
         <a href="#series" class="hover:text-emerald-600 transition-colors">السلاسل التربوية</a>
         <a href="#family" class="hover:text-amber-600 transition-colors">بصمة العائلة</a>
         <a href="#social" class="hover:text-rose-600 transition-colors">منصاتنا</a>
@@ -70,8 +89,12 @@
 
       <div class="flex items-center gap-2">
         <a href="https://learn-with-omar-family.ai.studio" target="_blank" rel="noopener noreferrer"
-           class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold shadow-sm transition-colors">
-          <span>افتح التطبيق</span>
+           class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+          <span>تطبيق عمر</span>
+        </a>
+        <a href="https://omar-chem-lab.ai.studio" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+          <span>مختبر الجزيئات</span>
         </a>
         <button id="mobileMenuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false"
                 class="md:hidden p-2 rounded-xl bg-amber-50 text-slate-700 hover:bg-amber-100">
@@ -85,19 +108,23 @@
     <!-- Mobile Menu -->
     <div id="mobileMenu" class="hidden md:hidden border-t border-amber-100 bg-[#FFFDF7] px-4 py-3 space-y-2 text-sm font-bold text-slate-700">
       <a href="#hero" class="block py-2 px-3 rounded-xl hover:bg-sky-50 mobile-nav-link">الرئيسية</a>
-      <a href="#app-sections" class="block py-2 px-3 rounded-xl hover:bg-sky-50 mobile-nav-link">أقسام التطبيق</a>
+      <a href="#app-sections" class="block py-2 px-3 rounded-xl hover:bg-sky-50 mobile-nav-link">تطبيقاتنا وأقسامها</a>
       <a href="#series" class="block py-2 px-3 rounded-xl hover:bg-emerald-50 mobile-nav-link">السلاسل التربوية</a>
       <a href="#family" class="block py-2 px-3 rounded-xl hover:bg-amber-50 mobile-nav-link">بصمة العائلة</a>
       <a href="#social" class="block py-2 px-3 rounded-xl hover:bg-rose-50 mobile-nav-link">منصاتنا الرسمية</a>
-      <a href="https://learn-with-omar-family.ai.studio" target="_blank" rel="noopener noreferrer"
-         class="block text-center py-2.5 px-4 rounded-xl bg-sky-500 text-white">ادخل التطبيق التفاعلي</a>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <a href="https://learn-with-omar-family.ai.studio" target="_blank" rel="noopener noreferrer"
+           class="block text-center py-2.5 px-3 rounded-xl bg-sky-500 text-white text-xs">تطبيق عمر</a>
+        <a href="https://omar-chem-lab.ai.studio" target="_blank" rel="noopener noreferrer"
+           class="block text-center py-2.5 px-3 rounded-xl bg-emerald-500 text-white text-xs">مختبر الجزيئات</a>
+      </div>
     </div>
   </header>
 
   <main>
     <!-- 1. Hero Section -->
     <section id="hero" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:py-14">
-      <div class="rounded-3xl bg-gradient-to-br from-sky-50/90 via-[#FFFDF7] to-amber-50/90 border border-sky-100 shadow-sm p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="rounded-3xl bg-gradient-to-br from-sky-50/90 via-[#FFFDF7]/95 to-amber-50/90 border border-sky-100 shadow-sm p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-6 space-y-5 text-center lg:text-right">
           <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/80 text-emerald-800 text-xs sm:text-sm font-bold">
             <span>مساحة آمنة وموثوقة للأطفال والأهل</span>
@@ -106,15 +133,19 @@
             تعلّم مع عمر وعائلته
           </h1>
           <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
-            رحلة تعليمية وتربوية دافئة تجمع بين القصص الهادفة، المحاكاة العلمية الممتعة، وألعاب الحروف والحساب، بألوان هادئة مريحة للعين ومحتوى يطمئن إليه الأهل.
+            رحلة تعليمية وتربوية دافئة تجمع بين القصص الهادفة، المحاكاة العلمية والكيميائية الممتعة، وألعاب الحروف والحساب، بألوان هادئة مريحة للعين ومحتوى يطمئن إليه الأهل.
           </p>
-          <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start pt-2">
+          <div class="flex flex-wrap gap-3 justify-center lg:justify-start pt-2">
             <a href="https://learn-with-omar-family.ai.studio" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold shadow-sm transition-colors">
-              <span>ادخل التطبيق التفاعلي</span>
+               class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold shadow-sm transition-colors text-sm sm:text-base">
+              <span>تطبيق عمر (القصص والأنشطة)</span>
+            </a>
+            <a href="https://omar-chem-lab.ai.studio" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold shadow-sm transition-colors text-sm sm:text-base">
+              <span>مختبر الجزيئات (للكيمياء)</span>
             </a>
             <a href="https://www.youtube.com/@LearnWithOmarandfamily" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold transition-colors">
+               class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold transition-colors text-sm sm:text-base">
               <span>شاهد القناة على يوتيوب</span>
             </a>
           </div>
@@ -127,7 +158,7 @@
             </div>
             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">عالم المعرفة والقصص والتجارب</h2>
             <p class="text-sm sm:text-base text-slate-600 max-w-md mx-auto leading-relaxed">
-              أنشطة تفاعلية، سلاسل تربوية، ومحتوى علمي مبسّط يجمع المتعة والفائدة لكل أفراد العائلة.
+              تطبيقان تفاعليان بدون تحميل، سلاسل تربوية، ومحتوى علمي مبسّط يجمع المتعة والفائدة لكل أفراد العائلة.
             </p>
           </div>
         </div>
@@ -137,11 +168,11 @@
     <!-- 2. Interactive Color-Coded App Cards -->
     <section id="app-sections" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
       <div class="text-center max-w-2xl mx-auto mb-8 space-y-2">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">أقسام التطبيق التفاعلي</h2>
-        <p class="text-slate-600 text-sm sm:text-base">اختاروا البطاقة حسب الموضوع واللون للانتقال مباشرةً إلى القسم المطلوب داخل التطبيق</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">تطبيقاتنا وأقسامها التفاعلية</h2>
+        <p class="text-slate-600 text-sm sm:text-base">اختاروا البطاقة حسب الموضوع واللون للانتقال مباشرةً إلى التطبيق أو القسم المطلوب</p>
       </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         <a href="https://learn-with-omar-family.ai.studio/?section=alphabet" target="_blank" rel="noopener noreferrer"
            class="watercolor-card rounded-3xl bg-gradient-to-b from-sky-50 to-white border-2 border-sky-200 p-6 flex flex-col justify-between gap-4">
           <div class="space-y-3">
@@ -151,6 +182,18 @@
           </div>
           <span class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl bg-sky-500 text-white text-sm font-bold">
             افتح قسم الحروف
+          </span>
+        </a>
+
+        <a href="https://omar-chem-lab.ai.studio" target="_blank" rel="noopener noreferrer"
+           class="watercolor-card rounded-3xl bg-gradient-to-b from-teal-50 to-white border-2 border-teal-200 p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-teal-500 text-white flex items-center justify-center text-2xl shadow-sm">⚗️</div>
+            <h3 class="text-xl font-extrabold text-teal-900">مختبر الجزيئات التفاعلي</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">ابنِ الجزيئات الكيميائية واستكشف الروابط والأشكال الهندسية ثلاثية الأبعاد لطلاب المدارس والجامعات.</p>
+          </div>
+          <span class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl bg-teal-500 text-white text-sm font-bold">
+            افتح مختبر الجزيئات
           </span>
         </a>
 
@@ -202,7 +245,7 @@
 
     <!-- 3. Educational Series Showcase -->
     <section id="series" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-      <div class="rounded-3xl bg-gradient-to-br from-emerald-50/70 via-[#FFFDF7] to-sky-50/70 border border-emerald-100 p-6 sm:p-10">
+      <div class="rounded-3xl bg-gradient-to-br from-emerald-50/70 via-[#FFFDF7]/95 to-sky-50/70 border border-emerald-100 p-6 sm:p-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
           <div class="space-y-2">
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">سلاسلنا التعليمية والتربوية</h2>
@@ -236,10 +279,10 @@
       <div class="rounded-3xl bg-gradient-to-r from-amber-50/90 via-rose-50/70 to-sky-50/90 border border-amber-100 p-6 sm:p-10 text-center space-y-6">
         <div class="space-y-2">
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">تابعونا على منصاتنا الرسمية</h2>
-          <p class="text-slate-600 text-sm sm:text-base">كل حساباتنا الرسمية في مكان واحد لسهولة الوصول والمتابعة</p>
+          <p class="text-slate-600 text-sm sm:text-base">كل تطبيقاتنا وحساباتنا الرسمية في مكان واحد لسهولة الوصول والمتابعة</p>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-6 gap-4">
           <a href="https://learn-with-omar-family.ai.studio" target="_blank" rel="noopener noreferrer"
              class="watercolor-card rounded-2xl bg-white border border-sky-200 p-4 flex flex-col items-center gap-2.5">
             <span class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center">
@@ -247,8 +290,17 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
               </svg>
             </span>
-            <span class="font-extrabold text-slate-800 text-sm">التطبيق التفاعلي</span>
+            <span class="font-extrabold text-slate-800 text-sm">تطبيق عمر</span>
             <span class="text-xs text-sky-600 font-bold">افتح الآن</span>
+          </a>
+
+          <a href="https://omar-chem-lab.ai.studio" target="_blank" rel="noopener noreferrer"
+             class="watercolor-card rounded-2xl bg-white border border-teal-200 p-4 flex flex-col items-center gap-2.5">
+            <span class="w-11 h-11 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center text-xl">
+              ⚗️
+            </span>
+            <span class="font-extrabold text-slate-800 text-sm">مختبر الجزيئات</span>
+            <span class="text-xs text-teal-600 font-bold">ابدأ التجربة</span>
           </a>
 
           <a href="https://www.youtube.com/@LearnWithOmarandfamily" target="_blank" rel="noopener noreferrer"
