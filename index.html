@@ -64,6 +64,109 @@
     .modal-backdrop {
       backdrop-filter: blur(4px);
     }
+
+    /* لمسات بصرية متحركة لقسم مختبر الجزيئات (CSS + SVG فقط) */
+    @keyframes chemBubbleRise {
+      0% {
+        transform: translateY(0) scale(0.75);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.85;
+      }
+      80% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(-26px) scale(1.15);
+        opacity: 0;
+      }
+    }
+    @keyframes chemOrbitCW {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    @keyframes chemOrbitCCW {
+      from {
+        transform: rotate(360deg);
+      }
+      to {
+        transform: rotate(0deg);
+      }
+    }
+    @keyframes chemFloatSoft {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+    @keyframes chemLiquidSway {
+      0%, 100% {
+        transform: translateX(0px);
+      }
+      50% {
+        transform: translateX(3px);
+      }
+    }
+    .chem-bubble {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: chemBubbleRise 3.4s ease-in-out infinite;
+    }
+    .chem-bubble-d1 { animation-delay: 0s; animation-duration: 3.2s; }
+    .chem-bubble-d2 { animation-delay: 1.1s; animation-duration: 3.8s; }
+    .chem-bubble-d3 { animation-delay: 2.1s; animation-duration: 3.5s; }
+    .chem-bubble-d4 { animation-delay: 0.6s; animation-duration: 4.1s; }
+    .chem-orbit-cw {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: chemOrbitCW 14s linear infinite;
+    }
+    .chem-orbit-ccw {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: chemOrbitCCW 19s linear infinite;
+    }
+    .chem-orbit-slow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: chemOrbitCW 24s linear infinite;
+    }
+    .chem-float {
+      animation: chemFloatSoft 5.5s ease-in-out infinite;
+    }
+    .chem-float-delayed {
+      animation: chemFloatSoft 6.5s ease-in-out 1.4s infinite;
+    }
+    .chem-liquid {
+      animation: chemLiquidSway 4.8s ease-in-out infinite;
+    }
+    .chem-shot-img {
+      transition: transform 0.35s ease;
+    }
+    .chem-shot-trigger:hover .chem-shot-img {
+      transform: scale(1.025);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .chem-bubble,
+      .chem-orbit-cw,
+      .chem-orbit-ccw,
+      .chem-orbit-slow,
+      .chem-float,
+      .chem-float-delayed,
+      .chem-liquid {
+        animation: none !important;
+      }
+      .chem-shot-img {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased">
@@ -243,6 +346,326 @@
       </div>
     </section>
 
+    <!-- 2.5 Interactive Molecule Lab Spotlight -->
+    <section id="chem-lab" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-50/90 via-[#FFFDF7]/95 to-sky-50/90 border-2 border-teal-200/80 shadow-sm p-6 sm:p-10 space-y-8">
+
+        <!-- ذرّات وإلكترونات زخرفية تدور بمسارات ناعمة في الخلفية -->
+        <svg aria-hidden="true" width="220" height="220" viewBox="0 0 220 220" class="pointer-events-none select-none absolute -top-10 -left-10 w-44 sm:w-56 h-44 sm:h-56 opacity-45">
+          <g transform="translate(110 110)">
+            <circle cx="0" cy="0" r="10" fill="#5EEAD4" fill-opacity="0.55" />
+            <circle cx="0" cy="0" r="5" fill="#0D9488" fill-opacity="0.65" />
+            <g class="chem-orbit-cw">
+              <circle cx="0" cy="0" r="38" fill="none" stroke="#14B8A6" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.5" />
+              <circle cx="38" cy="0" r="4.5" fill="#0D9488" />
+              <circle cx="-38" cy="0" r="3.5" fill="#38BDF8" />
+            </g>
+            <g class="chem-orbit-ccw">
+              <circle cx="0" cy="0" r="66" fill="none" stroke="#0EA5E9" stroke-width="1.5" stroke-opacity="0.35" />
+              <circle cx="0" cy="-66" r="5" fill="#0EA5E9" />
+              <circle cx="0" cy="66" r="4" fill="#F59E0B" />
+            </g>
+            <g class="chem-orbit-slow">
+              <circle cx="0" cy="0" r="92" fill="none" stroke="#F59E0B" stroke-width="1.25" stroke-dasharray="4 7" stroke-opacity="0.35" />
+              <circle cx="92" cy="0" r="4" fill="#F59E0B" />
+            </g>
+          </g>
+        </svg>
+
+        <svg aria-hidden="true" width="180" height="180" viewBox="0 0 180 180" class="pointer-events-none select-none hidden sm:block absolute -bottom-12 -right-10 w-44 h-44 opacity-35">
+          <g transform="translate(90 90)">
+            <circle cx="0" cy="0" r="7" fill="#38BDF8" fill-opacity="0.6" />
+            <g class="chem-orbit-ccw">
+              <circle cx="0" cy="0" r="36" fill="none" stroke="#10B981" stroke-width="1.5" stroke-opacity="0.45" />
+              <circle cx="36" cy="0" r="4" fill="#10B981" />
+            </g>
+            <g class="chem-orbit-cw">
+              <circle cx="0" cy="0" r="64" fill="none" stroke="#14B8A6" stroke-width="1.3" stroke-dasharray="5 6" stroke-opacity="0.4" />
+              <circle cx="-64" cy="0" r="4.5" fill="#14B8A6" />
+              <circle cx="64" cy="0" r="3.5" fill="#FB7185" />
+            </g>
+          </g>
+        </svg>
+
+        <!-- ترويسة القسم + مشهد القوارير والذرات المتحركة -->
+        <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4 text-center lg:text-right">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-100/90 text-teal-800 text-xs sm:text-sm font-bold">
+              <span>تطبيقنا العلمي التفاعلي • بدون تحميل</span>
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-800 leading-tight">
+              مختبر الجزيئات التفاعلي
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              مساحة كيمياء بصرية وتفاعلية مصمّمة لطلاب المدارس والجامعات والأهل؛ استكشف الجدول الدوري الذكي، ابنِ الجزيئات ثلاثية الأبعاد بيدك، وجرّب المحاليل وموازنة المعادلات الكيميائية مباشرةً من المتصفح بألوان هادئة ومريحة.
+            </p>
+            <div class="flex flex-wrap gap-3 justify-center lg:justify-start pt-1">
+              <a href="https://omar-chem-lab.ai.studio" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold shadow-sm transition-colors text-sm sm:text-base">
+                <svg class="w-5 h-5 shrink-0" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v5.172a2 2 0 01-.586 1.414L4.7 14.3A4 4 0 007.528 21h8.944a4 4 0 002.828-6.7l-4.714-4.714A2 2 0 0114 8.172V3" />
+                </svg>
+                <span>افتح مختبر الجزيئات الآن</span>
+              </a>
+              <a href="https://youtube.com/playlist?list=PLbHTqor3O8BE&si=zF_qE8sGrlpVOj0B" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold transition-colors text-sm sm:text-base">
+                <svg class="w-5 h-5 shrink-0" width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                <span>شاهد قائمة دروس الكيمياء على يوتيوب</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- مشهد القوارير والمحاليل والفقاعات والذرة المتحركة (SVG + CSS) -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="w-full max-w-sm rounded-3xl bg-gradient-to-br from-[#FFFDF7] via-teal-50/70 to-amber-50/70 border border-teal-100 shadow-sm p-4 sm:p-5">
+              <svg width="340" height="205" viewBox="0 0 340 205" class="w-full h-auto overflow-visible" role="img" aria-label="رسم توضيحي متحرك لقوارير كيميائية ومحاليل ملونة وذرة تدور إلكتروناتها">
+                <defs>
+                  <linearGradient id="flaskTealLiquid" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#5EEAD4" />
+                    <stop offset="100%" stop-color="#14B8A6" />
+                  </linearGradient>
+                  <linearGradient id="flaskSkyLiquid" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#7DD3FC" />
+                    <stop offset="100%" stop-color="#0EA5E9" />
+                  </linearGradient>
+                  <linearGradient id="tubeAmberLiquid" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FDE68A" />
+                    <stop offset="100%" stop-color="#F59E0B" />
+                  </linearGradient>
+                  <clipPath id="erlenmeyerClip">
+                    <path d="M150 62 L150 96 L112 162 Q106 172 117 172 L203 172 Q214 172 208 162 L170 96 L170 62 Z" />
+                  </clipPath>
+                  <clipPath id="roundFlaskClip">
+                    <circle cx="68" cy="144" r="32" />
+                  </clipPath>
+                  <clipPath id="testTubeClip">
+                    <rect x="249" y="88" width="26" height="86" rx="13" />
+                  </clipPath>
+                </defs>
+
+                <!-- قاعدة الطاولة الناعمة -->
+                <ellipse cx="170" cy="184" rx="138" ry="11" fill="#CCFBF1" fill-opacity="0.7" />
+
+                <!-- ذرة تدور بمسارات ناعمة أعلى المختبر -->
+                <g class="chem-float" transform="translate(262 42)">
+                  <circle cx="0" cy="0" r="8" fill="#14B8A6" fill-opacity="0.22" />
+                  <circle cx="0" cy="0" r="4.5" fill="#0F766E" />
+                  <g class="chem-orbit-cw">
+                    <circle cx="0" cy="0" r="20" fill="none" stroke="#14B8A6" stroke-width="1.4" stroke-opacity="0.55" />
+                    <circle cx="20" cy="0" r="3.5" fill="#0D9488" />
+                  </g>
+                  <g class="chem-orbit-ccw">
+                    <circle cx="0" cy="0" r="31" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.55" />
+                    <circle cx="0" cy="-31" r="3.5" fill="#0284C7" />
+                    <circle cx="0" cy="31" r="3" fill="#F59E0B" />
+                  </g>
+                </g>
+
+                <!-- جزيء ماء صغير عائم يساراً -->
+                <g class="chem-float-delayed" transform="translate(74 44)">
+                  <line x1="0" y1="0" x2="-16" y2="12" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" />
+                  <line x1="0" y1="0" x2="16" y2="12" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" />
+                  <circle cx="0" cy="0" r="8.5" fill="#FB7185" stroke="#FFFFFF" stroke-width="2" />
+                  <circle cx="-16" cy="12" r="5.5" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="1.6" />
+                  <circle cx="16" cy="12" r="5.5" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="1.6" />
+                </g>
+
+                <!-- 1. قارورة دائرية بمحلول سماوي وفقاعات -->
+                <g>
+                  <path d="M59 86 L59 115 A32 32 0 1 0 77 115 L77 86 Z" fill="#FFFFFF" fill-opacity="0.78" stroke="#0284C7" stroke-width="2.4" stroke-linejoin="round" />
+                  <rect x="54" y="81" width="28" height="6" rx="3" fill="#E0F2FE" stroke="#0284C7" stroke-width="2" />
+                  <g clip-path="url(#roundFlaskClip)">
+                    <path class="chem-liquid" d="M28 142 Q48 136 68 142 T108 142 L108 182 L28 182 Z" fill="url(#flaskSkyLiquid)" fill-opacity="0.88" />
+                    <circle class="chem-bubble chem-bubble-d2" cx="58" cy="162" r="3.2" fill="#FFFFFF" fill-opacity="0.85" />
+                    <circle class="chem-bubble chem-bubble-d4" cx="74" cy="158" r="2.4" fill="#FFFFFF" fill-opacity="0.85" />
+                    <circle class="chem-bubble chem-bubble-d1" cx="66" cy="166" r="2" fill="#E0F2FE" />
+                  </g>
+                  <path d="M48 136 Q46 146 51 155" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.8" />
+                </g>
+
+                <!-- 2. الدورق المخروطي الرئيسي بمحلول فيروزي وفقاعات صاعدة -->
+                <g>
+                  <path d="M148 56 L148 96 L109 162 Q103 174 116 174 L204 174 Q217 174 211 162 L172 96 L172 56 Z" fill="#FFFFFF" fill-opacity="0.82" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round" />
+                  <rect x="142" y="50" width="36" height="7" rx="3.5" fill="#CCFBF1" stroke="#0F766E" stroke-width="2.2" />
+                  <g clip-path="url(#erlenmeyerClip)">
+                    <path class="chem-liquid" d="M98 132 Q132 124 160 132 T222 132 L222 178 L98 178 Z" fill="url(#flaskTealLiquid)" fill-opacity="0.9" />
+                    <circle class="chem-bubble chem-bubble-d1" cx="144" cy="160" r="4" fill="#FFFFFF" fill-opacity="0.85" />
+                    <circle class="chem-bubble chem-bubble-d2" cx="164" cy="164" r="3" fill="#FFFFFF" fill-opacity="0.8" />
+                    <circle class="chem-bubble chem-bubble-d3" cx="178" cy="157" r="3.6" fill="#CCFBF1" />
+                    <circle class="chem-bubble chem-bubble-d4" cx="154" cy="150" r="2.4" fill="#FFFFFF" fill-opacity="0.9" />
+                  </g>
+                  <!-- فقاعات لطيفة ترتفع فوق فوهة الدورق -->
+                  <circle class="chem-bubble chem-bubble-d1" cx="156" cy="44" r="3.4" fill="#5EEAD4" stroke="#0D9488" stroke-width="1" />
+                  <circle class="chem-bubble chem-bubble-d3" cx="166" cy="36" r="2.5" fill="#7DD3FC" stroke="#0284C7" stroke-width="1" />
+                  <!-- علامات التدرّج -->
+                  <line x1="176" y1="126" x2="184" y2="126" stroke="#0F766E" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.55" />
+                  <line x1="181" y1="140" x2="191" y2="140" stroke="#0F766E" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.55" />
+                  <line x1="187" y1="154" x2="196" y2="154" stroke="#0F766E" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.55" />
+                  <path d="M132 132 L120 156" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-opacity="0.75" />
+                </g>
+
+                <!-- 3. أنبوب اختبار بمحلول كهرماني دافئ وفقاعات -->
+                <g>
+                  <rect x="248" y="86" width="28" height="90" rx="14" fill="#FFFFFF" fill-opacity="0.8" stroke="#D97706" stroke-width="2.4" />
+                  <rect x="244" y="82" width="36" height="6" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+                  <g clip-path="url(#testTubeClip)">
+                    <path class="chem-liquid" d="M240 124 Q256 119 268 124 T286 124 L286 178 L240 178 Z" fill="url(#tubeAmberLiquid)" fill-opacity="0.9" />
+                    <circle class="chem-bubble chem-bubble-d3" cx="258" cy="158" r="2.8" fill="#FFFFFF" fill-opacity="0.9" />
+                    <circle class="chem-bubble chem-bubble-d1" cx="266" cy="148" r="2.2" fill="#FFFBEB" />
+                  </g>
+                  <circle class="chem-bubble chem-bubble-d2" cx="262" cy="76" r="2.4" fill="#FDE68A" stroke="#D97706" stroke-width="1" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- بطاقات أقسام التطبيق الثلاثة مع الصور المضغوطة -->
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- القسم 1: الجدول الدوري الذكي وبطاقات العناصر -->
+          <article class="watercolor-card rounded-3xl bg-gradient-to-b from-sky-50/85 via-[#FFFDF7] to-white border-2 border-sky-200/80 p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-700 border border-sky-200 flex items-center justify-center shrink-0">
+                  <svg class="w-7 h-7" width="28" height="28" viewBox="0 0 40 40" aria-hidden="true">
+                    <rect x="6" y="6" width="28" height="28" rx="7" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8" />
+                    <text x="20" y="24" text-anchor="middle" direction="ltr" font-size="11" font-weight="800" fill="#0369A1" font-family="Cairo, sans-serif">Ge</text>
+                    <g transform="translate(20 20)" class="chem-orbit-cw">
+                      <circle cx="0" cy="0" r="17" fill="none" stroke="#38BDF8" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.65" />
+                      <circle cx="17" cy="0" r="2.2" fill="#0284C7" />
+                    </g>
+                  </svg>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-sky-100/80 text-sky-800 text-xs font-bold">٠١ • ١١٨ عنصراً</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 leading-snug">
+                الجدول الدوري الذكي وبطاقات العناصر
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                تصفية ذكية للعناصر حسب الفئة (فلزات، لافلزات، أشباه فلزات، غازات نبيلة) مع بطاقة مفصّلة لكل عنصر تعرض التوزيع الإلكتروني ومستويات الطاقة بوضوح تام.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-0.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-200/80 text-sky-800 text-xs font-bold">تصفية ذكية</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-200/80 text-sky-800 text-xs font-bold">مستويات الطاقة</span>
+              </div>
+            </div>
+
+            <button type="button"
+                    data-lightbox-src="images/chem-periodic-table.webp"
+                    data-lightbox-caption="الجدول الدوري التفاعلي — تصفية ذكية للعناصر الـ 118 وبطاقة مفصّلة لكل عنصر"
+                    class="chem-shot-trigger group relative block w-full overflow-hidden rounded-2xl border border-sky-200/90 bg-sky-50/40 shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-400">
+              <img src="images/chem-periodic-table.webp"
+                   alt="لقطة من تطبيق مختبر الجزيئات تعرض الجدول الدوري الذكي وبطاقة عنصر الجرمانيوم ومستويات الطاقة"
+                   width="410" height="473" loading="lazy" decoding="async"
+                   class="chem-shot-img w-full h-auto block" />
+              <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-[#FFFDF7]/90 border border-sky-200 text-sky-800 text-xs font-bold shadow-sm">
+                تكبير الصورة ⤢
+              </span>
+            </button>
+          </article>
+
+          <!-- القسم 2: بناء الجزيئات ثلاثي الأبعاد -->
+          <article class="watercolor-card rounded-3xl bg-gradient-to-b from-teal-50/85 via-[#FFFDF7] to-white border-2 border-teal-200/80 p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-11 h-11 rounded-2xl bg-teal-100 text-teal-700 border border-teal-200 flex items-center justify-center shrink-0">
+                  <svg class="w-7 h-7" width="28" height="28" viewBox="0 0 40 40" aria-hidden="true">
+                    <g transform="translate(20 20)">
+                      <g class="chem-orbit-ccw">
+                        <circle cx="0" cy="0" r="14" fill="none" stroke="#14B8A6" stroke-width="1.3" stroke-opacity="0.55" />
+                        <circle cx="14" cy="0" r="3" fill="#0EA5E9" />
+                        <circle cx="-7" cy="12" r="3" fill="#10B981" />
+                        <circle cx="-7" cy="-12" r="3" fill="#F59E0B" />
+                      </g>
+                      <circle cx="0" cy="0" r="5" fill="#0F766E" />
+                    </g>
+                  </svg>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-teal-100/80 text-teal-800 text-xs font-bold">٠٢ • مجسّمات 3D</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 leading-snug">
+                بناء الجزيئات ثلاثي الأبعاد
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                اربط الذرّات مغناطيسياً ودوّر المجسّم ثلاثي الأبعاد لاستكشاف الأشكال الهندسية والروابط المفردة والمزدوجة والثلاثية، مع مقارنة توقّعك وحفظ الجزيء في موسوعتك.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-0.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200/80 text-teal-800 text-xs font-bold">تدوير ثلاثي الأبعاد</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200/80 text-teal-800 text-xs font-bold">موسوعة الجزيئات</span>
+              </div>
+            </div>
+
+            <button type="button"
+                    data-lightbox-src="images/chem-molecule-builder.webp"
+                    data-lightbox-caption="بناء الجزيئات ثلاثي الأبعاد — اربط الذرّات مغناطيسياً ودوّر المجسّم واحفظه في موسوعتك"
+                    class="chem-shot-trigger group relative block w-full overflow-hidden rounded-2xl border border-teal-200/90 bg-teal-50/40 shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-400">
+              <img src="images/chem-molecule-builder.webp"
+                   alt="لقطة من تطبيق مختبر الجزيئات تعرض بناء جزيء الأمونيا ثلاثي الأبعاد وتشكيل الروابط بين الذرات"
+                   width="720" height="830" loading="lazy" decoding="async"
+                   class="chem-shot-img w-full h-auto block" />
+              <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-[#FFFDF7]/90 border border-teal-200 text-teal-800 text-xs font-bold shadow-sm">
+                تكبير الصورة ⤢
+              </span>
+            </button>
+          </article>
+
+          <!-- القسم 3: المحاليل، الأحماض والقواعد، وموازنة المعادلات -->
+          <article class="watercolor-card rounded-3xl bg-gradient-to-b from-amber-50/85 via-[#FFFDF7] to-white border-2 border-amber-200/80 p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 border border-amber-200 flex items-center justify-center shrink-0">
+                  <svg class="w-7 h-7" width="28" height="28" viewBox="0 0 40 40" aria-hidden="true">
+                    <path d="M16 7 L16 16 L9 29 Q7.5 32 11 32 L29 32 Q32.5 32 31 29 L24 16 L24 7 Z" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8" stroke-linejoin="round" />
+                    <path d="M12.5 23 L27.5 23 L30.5 29 Q31.5 31 29 31 L11 31 Q8.5 31 9.5 29 Z" fill="#FBBF24" fill-opacity="0.85" />
+                    <circle class="chem-bubble chem-bubble-d1" cx="18" cy="27" r="1.7" fill="#FFFFFF" />
+                    <circle class="chem-bubble chem-bubble-d3" cx="23" cy="28" r="1.4" fill="#FFFFFF" />
+                  </svg>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-amber-100/80 text-amber-800 text-xs font-bold">٠٣ • تفاعلات ومحاليل</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 leading-snug">
+                المحاليل، الأحماض والقواعد، وموازنة المعادلات
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                وازن المعادلات الكيميائية بيدك وشاهد ميزان الكتلة الحي وجدول الذرّات يتحرّك مباشرة مع تلميحات هادئة، وتعرّف على المحاليل والأحماض والقواعد ومقياس pH.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-0.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-xs font-bold">ميزان الكتلة الحي</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-xs font-bold">الأحماض ومقياس pH</span>
+              </div>
+            </div>
+
+            <button type="button"
+                    data-lightbox-src="images/chem-equations-balance.webp"
+                    data-lightbox-caption="موازنة التفاعلات الكيميائية — جدول حي لعدد الذرات مع ميزان الكتلة وتلميح هادئ"
+                    class="chem-shot-trigger group relative block w-full overflow-hidden rounded-2xl border border-amber-200/90 bg-amber-50/40 shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+              <img src="images/chem-equations-balance.webp"
+                   alt="لقطة من تطبيق مختبر الجزيئات تعرض موازنة معادلة احتراق الميثان وجدول عدد الذرات وميزان الكتلة الذرية"
+                   width="720" height="830" loading="lazy" decoding="async"
+                   class="chem-shot-img w-full h-auto block" />
+              <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-[#FFFDF7]/90 border border-amber-200 text-amber-800 text-xs font-bold shadow-sm">
+                تكبير الصورة ⤢
+              </span>
+            </button>
+          </article>
+        </div>
+
+        <!-- شريط سريع للوصول إلى التطبيق وقائمة الدروس -->
+        <div class="relative z-10 rounded-2xl bg-[#FFFDF7]/90 border border-teal-200/70 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="text-sm font-bold text-slate-700 text-center sm:text-right">
+            هل تريد تعلّم الأساسيات قبل التجربة؟ تصفّح سلسلة <span class="text-teal-700">دروس مختبر الجزيئات (الكيمياء)</span> المرافقة للتطبيق.
+          </p>
+          <button id="openChemSeriesBtn" type="button"
+                  class="shrink-0 px-4 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs sm:text-sm font-extrabold transition-colors">
+            معاينة مواضيع الدروس ←
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- 3. Educational Series Showcase -->
     <section id="series" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
       <div class="rounded-3xl bg-gradient-to-br from-emerald-50/70 via-[#FFFDF7]/95 to-sky-50/70 border border-emerald-100 p-6 sm:p-10">
@@ -256,6 +679,7 @@
             <button type="button" data-filter="values" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50">القيم والسلوك</button>
             <button type="button" data-filter="emotions" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50">المشاعر</button>
             <button type="button" data-filter="skills" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-amber-50">المهارات</button>
+            <button type="button" data-filter="science" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-teal-50">العلوم والكيمياء</button>
           </div>
         </div>
 
@@ -376,7 +800,7 @@
       </div>
       <p id="modalSummary" class="text-slate-600 text-sm sm:text-base leading-relaxed"></p>
       <div class="rounded-2xl bg-white border border-amber-100 p-4 space-y-2">
-        <p class="text-sm font-extrabold text-slate-800">ماذا يتعلّم الطفل من هذه السلسلة؟</p>
+        <p id="modalTakeawaysHeading" class="text-sm font-extrabold text-slate-800">ماذا يتعلّم الطفل من هذه السلسلة؟</p>
         <ul id="modalTakeaways" class="space-y-1.5 text-sm text-slate-600 list-disc list-inside"></ul>
       </div>
       <div class="flex flex-col sm:flex-row gap-3 pt-1">
@@ -389,6 +813,21 @@
           إغلاق
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="imageLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption"
+       class="hidden fixed inset-0 z-50 bg-slate-900/50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF7] border-2 border-teal-100 rounded-3xl max-w-xl w-full p-4 sm:p-5 shadow-xl relative space-y-3">
+      <button id="closeLightboxBtn" type="button" aria-label="إغلاق معاينة الصورة"
+              class="absolute top-3 left-3 z-10 w-9 h-9 rounded-full bg-[#FFFDF7]/95 border border-teal-200 hover:bg-teal-50 text-slate-700 font-bold flex items-center justify-center shadow-sm">
+        ✕
+      </button>
+      <div class="overflow-hidden rounded-2xl border border-teal-100 bg-teal-50/30">
+        <img id="lightboxImg" src="" alt="" class="w-full h-auto max-h-[75vh] object-contain mx-auto block" />
+      </div>
+      <p id="lightboxCaption" class="text-center text-xs sm:text-sm font-bold text-slate-700 px-2"></p>
     </div>
   </div>
 
@@ -483,6 +922,26 @@
         borderStyle: 'border-sky-200',
         summary: 'مقاطع قصيرة ممتعة تعلّم الأطفال نطق الحروف العربية والإنجليزية مع كلمات وصور محببة.',
         takeaways: ['نطق سليم وواضح للحروف', 'ربط الحرف بالكلمة والصورة', 'تفاعل بصري وسمعي ممتع']
+      },
+      {
+        id: 'chem-lab-series',
+        title: 'دروس مختبر الجزيئات (الكيمياء)',
+        category: 'science',
+        categoryLabel: 'العلوم والكيمياء',
+        episodes: 'قائمة تشغيل متجددة',
+        badgeStyle: 'bg-teal-100 text-teal-800',
+        borderStyle: 'border-teal-200',
+        summary: 'سلسلة شروحات كيميائية مبسّطة ومرئية ترافق تطبيق «مختبر الجزيئات»، وتشرح المفاهيم الأساسية خطوة بخطوة بأسلوب ممتع للطلاب والأهل.',
+        takeawaysHeading: 'أبرز مواضيع هذه السلسلة:',
+        takeaways: [
+          'العدد الذري والعدد الكتلي وتوزيع الإلكترونات',
+          'الذرة والأيون والفرق بين الأيون الموجب والسالب',
+          'الروابط الكيميائية: الأيونية والتساهمية',
+          'موازنة المعادلات الكيميائية خطوة بخطوة',
+          'الأحماض والقواعد ومقياس الرقم الهيدروجيني (pH)'
+        ],
+        youtubeUrl: 'https://youtube.com/playlist?list=PLbHTqor3O8BE&si=zF_qE8sGrlpVOj0B',
+        ctaLabel: 'شاهد قائمة تشغيل الكيمياء على يوتيوب'
       }
     ];
 
@@ -540,13 +999,18 @@
     });
 
     const modal = document.getElementById('seriesModal');
+    const modalYoutubeLink = document.getElementById('modalYoutubeLink');
+    const modalTakeawaysHeading = document.getElementById('modalTakeawaysHeading');
     function openModal(item) {
       document.getElementById('modalBadge').className = `inline-block px-3 py-1 rounded-full text-xs font-bold ${item.badgeStyle}`;
       document.getElementById('modalBadge').textContent = `${item.categoryLabel} • ${item.episodes}`;
       document.getElementById('modalTitle').textContent = item.title;
       document.getElementById('modalSummary').textContent = item.summary;
+      modalTakeawaysHeading.textContent = item.takeawaysHeading || 'ماذا يتعلّم الطفل من هذه السلسلة؟';
       const ul = document.getElementById('modalTakeaways');
       ul.innerHTML = item.takeaways.map(t => `<li>${t}</li>`).join('');
+      modalYoutubeLink.href = item.youtubeUrl || 'https://www.youtube.com/@LearnWithOmarandfamily';
+      modalYoutubeLink.textContent = item.ctaLabel || 'شاهد السلسلة على يوتيوب';
       modal.classList.remove('hidden');
     }
     function closeModal() {
@@ -555,6 +1019,39 @@
     document.getElementById('closeModalBtn').addEventListener('click', closeModal);
     document.getElementById('modalSecondaryClose').addEventListener('click', closeModal);
     modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+    const openChemSeriesBtn = document.getElementById('openChemSeriesBtn');
+    if (openChemSeriesBtn) {
+      openChemSeriesBtn.addEventListener('click', () => {
+        const chemSeries = SERIES_LIST.find(s => s.id === 'chem-lab-series');
+        if (chemSeries) openModal(chemSeries);
+      });
+    }
+
+    const lightbox = document.getElementById('imageLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    function openLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxImg.alt = caption;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.remove('hidden');
+    }
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+    }
+    document.querySelectorAll('[data-lightbox-src]').forEach(btn => {
+      btn.addEventListener('click', () => openLightbox(btn.dataset.lightboxSrc, btn.dataset.lightboxCaption || ''));
+    });
+    document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (!modal.classList.contains('hidden')) closeModal();
+        if (!lightbox.classList.contains('hidden')) closeLightbox();
+      }
+    });
 
     const mobileBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
